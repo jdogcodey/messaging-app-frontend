@@ -43,10 +43,11 @@ describe("SignUpPage", () => {
 
         render(<SignUpPage onSignUpSuccess={onSignUpSuccess} />);
 
-        await user.type(screen.getByLabelText(/first_name/i), 'John')
-        await user.type(screen.getByLabelText(/last_name/i), 'Smith')
+        await user.type(screen.getByLabelText(/First Name/i), 'John')
+        await user.type(screen.getByLabelText(/last name/i), 'Smith')
         await user.type(screen.getByLabelText(/username/i), "johnsmith");
-        await user.type(screen.getByLabelText(/password/i), "StrongPass123!");
+        await user.type(screen.getByLabelText(/^password/i), "StrongPass123!");
+        await user.type(screen.getByLabelText(/confirm password/i), "StrongPass123!");
         await user.type(screen.getByLabelText(/email/i), 'john@example.com')
         await user.click(screen.getByRole("button", { name: /sign up/i }));
 
