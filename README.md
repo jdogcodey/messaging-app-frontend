@@ -36,7 +36,7 @@ Written test-first around user interactions, rendered UI states, and API integra
 ### Authentication
 
 - Signup:
-  - [ ] Submits valid details, stores JWT, and navigates into the app
+  - [x] Submits valid details, stores JWT, and navigates into the app
   - [ ] Shows validation/error message on missing fields
   - [ ] Shows clear error when email or username already exists
 - Login:
