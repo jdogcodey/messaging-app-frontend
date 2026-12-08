@@ -64,9 +64,23 @@ describe("SignUpPage", () => {
             user: mockUser,
         });
     })
-    // it(`Shows validation/error message on missing fields`, () => {
+    it(`Shows validation/error message on missing fields`, async () => {
+        const user = userEvent.setup();
+        const onSignUpSuccess = vi.fn();
 
-    // })
+        render(<SignUpPage onSubmit={onSignUpSuccess} />)
+
+        await user.click(screen.getByRole('button', { name: /sign up/i }))
+
+        expect(screen.getByText(/enter a first name\./i)).toBeInTheDocument();
+        expect(screen.getByText(/enter a last name\./i)).toBeInTheDocument();
+        expect(screen.getByText(/enter a username\./i)).toBeInTheDocument();
+        expect(screen.getByText(/enter an email address\./i)).toBeInTheDocument();
+        expect(screen.getByText(/enter a password\./i)).toBeInTheDocument();
+        expect(screen.getByText(/confirm your password\./i)).toBeInTheDocument();
+
+        expect(onSignUpSuccess).not.toHaveBeenCalled();
+    })
     // it(`Shows clear error when email or username already exists`, () => {
 
     // })
