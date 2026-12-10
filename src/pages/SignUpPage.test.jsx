@@ -43,12 +43,12 @@ describe("SignUpPage", () => {
 
         render(<SignUpPage onSignUpSuccess={onSignUpSuccess} />);
 
-        await user.type(screen.getByLabelText(/First Name/i), 'John')
-        await user.type(screen.getByLabelText(/last name/i), 'Smith')
-        await user.type(screen.getByLabelText(/username/i), "johnsmith");
+        await user.type(screen.getByLabelText(/First Name/i), mockUser.first_name)
+        await user.type(screen.getByLabelText(/last name/i), mockUser.last_name)
+        await user.type(screen.getByLabelText(/username/i), mockUser.username);
         await user.type(screen.getByLabelText(/^password/i), "StrongPass123!");
         await user.type(screen.getByLabelText(/confirm password/i), "StrongPass123!");
-        await user.type(screen.getByLabelText(/email/i), 'john@example.com')
+        await user.type(screen.getByLabelText(/email/i), mockUser.email)
         await user.click(screen.getByRole("button", { name: /sign up/i }));
 
         // Check we have received and stored the token
@@ -82,6 +82,24 @@ describe("SignUpPage", () => {
         expect(onSignUpSuccess).not.toHaveBeenCalled();
     })
     // it(`Shows clear error when email or username already exists`, () => {
+    //     const user = userEvent.setup()
+    //     const onSignUpSuccess = vi.fn();
 
+    //     // Mock an unsuccessful response when we fetch the backend
+    //     vi.stubGlobal(
+    //         "fetch",
+    //         vi.fn().mockResolvedValue({
+    //             ok: true,
+    //             status: 201,
+    //             json: async () => ({
+    //                 success: false,
+    //                 message: 'Already have an account? Go to login'
+    //             }),
+    //         })
+    //     );
+
+    //     render(<SignUpPage onSubmit={onSignUpSuccess} />)
+
+    //     await user.click(screen.getByRole)
     // })
 })
