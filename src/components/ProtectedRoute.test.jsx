@@ -10,6 +10,7 @@ describe("ProtectedRoute", () => {
   });
 
   it('Redirects or blocks protected views when unauthenticated', () => {
+    // Avoiding accidentally testing any other parts of our router by heading straight for /messages
         const router = createMemoryRouter(routerElements, {
       initialEntries: ['/messages']
     })
@@ -21,5 +22,28 @@ describe("ProtectedRoute", () => {
     // Ensuring that we havent received some of the messages page - test may need to be altered if we dont include this as a heading on the page or if login page has this in a heading somewhere
     expect(screen.queryByRole('heading', {name: /messages/i})).not.toBeInTheDocument();
   })
-//   it('Clears session and prompts re-login if API responds with 401 (expired/invalid JWT)')
+  it('Clears session and prompts re-login if API responds with 401 (expired/invalid JWT)', async () => {
+    // Heading straight to the /messages route
+    const router = createMemoryRouter(routerElements, {
+      initialEntries: ['/messages']
+    })
+
+    // Setting a token in localStorage - doesnt matter what it is
+    localStorage.setItem('token', 'expired-or-invalid-token')
+
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
+      ok: false,
+      status: 401,
+      json: async() => ({message: 'Token expired'})
+    })
+
+    render (<RouterProvider router={router} />)
+
+    // We want to be redirected to login - so testing for that
+    expect(await screen.getByRole('button', {name: /log in/i})).toBeInTheDocument();
+    // Test that we cleared the 'stale' token from memory
+    expect(localStorage.getItem('token')).toBeNull()
+    // Ensuring that we havent received some of the messages page - test may need to be altered if we dont include this as a heading on the page or if login page has this in a heading somewhere
+    expect(screen.queryByRole('heading', { name: /messages/i })).not.toBeInTheDocument();
+  })
 });
