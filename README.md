@@ -6,7 +6,7 @@ README written with AI but project completed without.
 
 Connects to `messaging-app-backend` and covers the core user flows:
 
-- [ ] 1. Authentication & session handling
+- [x] 1. Authentication & session handling
 - [ ] 2. Sending, viewing, and browsing messages & conversations
 - [ ] 3. Searching users & managing friend requests / friends
 - [ ] 4. Customising a user profile
@@ -45,8 +45,8 @@ Written test-first around user interactions, rendered UI states, and API integra
 
 ### Session & Authorisation
 
-- [ ] Redirects or blocks protected views when unauthenticated
-- [ ] Clears session and prompts re-login if API responds with 401 (expired/invalid JWT)
+- [x] Redirects or blocks protected views when unauthenticated
+- [x] Clears session and prompts re-login if API responds with 401 (expired/invalid JWT)
 
 ### Messages
 

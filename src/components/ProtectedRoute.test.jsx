@@ -34,7 +34,11 @@ describe("ProtectedRoute", () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
       ok: false,
       status: 401,
-      json: async() => ({message: 'Token expired'})
+      json: async () => ({
+    success: false,
+    message: 'Not logged in',
+    errors: null,
+  })
     })
 
     render (<RouterProvider router={router} />)
