@@ -100,8 +100,8 @@ describe("SignUpPage", () => {
         vi.stubGlobal(
             "fetch",
             vi.fn().mockResolvedValue({
-                ok: true,
-                status: 201,
+                ok: false,
+                status: 400,
                 json: async () => ({
                     success: false,
                     message: 'Already have an account? Go to login'
@@ -119,7 +119,7 @@ describe("SignUpPage", () => {
         await user.type(screen.getByLabelText(/email/i), mockUser.email)
         await user.click(screen.getByRole("button", { name: /sign up/i }));
 
-        expect(screen.getByText(/Already have an account\? Go to login/i).toBeInTheDocument())
+        expect(screen.getByText(/Already have an account\? Go to login/i)).toBeInTheDocument()
         expect(onSignUpSuccess).not.toHaveBeenCalled()
     })
 })
