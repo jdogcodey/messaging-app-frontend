@@ -76,8 +76,8 @@ describe("SignUpPage", () => {
         expect(screen.getByText(/enter a last name/i)).toBeInTheDocument();
         expect(screen.getByText(/enter a username/i)).toBeInTheDocument();
         expect(screen.getByText(/enter an email address/i)).toBeInTheDocument();
-        expect(screen.getByText(/enter a password\./i)).toBeInTheDocument();
-        expect(screen.getByText(/confirm your password\./i)).toBeInTheDocument();
+        expect(screen.getByText(/enter a password/i)).toBeInTheDocument();
+        expect(screen.getByText(/confirm your password/i)).toBeInTheDocument();
 
         expect(onSignUpSuccess).not.toHaveBeenCalled();
     })
