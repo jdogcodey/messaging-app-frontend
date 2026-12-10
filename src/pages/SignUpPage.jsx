@@ -229,6 +229,9 @@ export default function SignUpPage({ onSignUpSuccess }) {
             </div>
 
             <button type="submit">Sign Up</button>
+            {formError && <p id='formSubmit-error' role='alert'>
+                {formError}
+                </p>}
         </form>
     );
 }
