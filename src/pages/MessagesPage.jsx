@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { apiFetch } from "../api/apiFetch";
 
 export default function MessagesPage() {
-    const [messageList, setMessageList] = useState({})
+    const [messageList, setMessageList] = useState([])
   useEffect(() => {
     async function load() {
       const response = await apiFetch("/my-messages");
