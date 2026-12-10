@@ -8,14 +8,7 @@ describe("MessagesPage", () => {
     });
     it('Renders list of conversations with latest message preview in order', async () => {
         localStorage.setItem('token', 'definitelyMyToken')
-        vi.spyOn(globalThis, 'fetch').mockResolvedValue({
-            ok: true,
-            status: 200,
-            json: async () => ({
-                success: true,
-                message: 'Message request successful',
-                data: {
-                    conversations: [
+        const conversationList = [
         {
           messageId: '2bb08386-f472-4f86-b604-aac9ae513dbc',
           content: 'singleChatReply1',
@@ -97,12 +90,21 @@ describe("MessagesPage", () => {
           otherUserId: 'b05e8393-d7c7-4553-8863-0edde174e08b'
         }
       ]
+        vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+            ok: true,
+            status: 200,
+            json: async () => ({
+                success: true,
+                message: 'Message request successful',
+                data: {
+                    conversations: conversationList,
                 }
             }),
         })
 
         render(<MessagesPage />)
-        expect(await screen.findBy)
+
+        // TODO: Test if fetch was called once, if we have got the conversation set out in the order provided
     })
 
 })
