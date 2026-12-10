@@ -9,7 +9,7 @@ export default function MessagesPage() {
       if (!response.ok) return;
 
       const json = await response.json();
-      setMessageList(json.data.conversations);
+      setMessageList(json.data?.conversations ?? []);
     }
 
     load()
@@ -19,13 +19,13 @@ export default function MessagesPage() {
 
   return (
     <ul>
-        {messageList.map((convo) => {
+        {messageList.map((convo) => (
             <li key={convo.messageId}>
                 <p>{`User ${convo.otherUserId}`}</p>
                 <p>{convo.content}</p>
                 <p>{new Date(convo.createdAt).toLocaleString()}</p>
             </li>
-        })}
+        ))}
     </ul>
   )
 }
