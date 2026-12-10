@@ -3,7 +3,7 @@ import { apiFetch } from "../api/apiFetch";
 
 export default function MessagesPage() {
   useEffect(() => {
-    apiFetch("/messages");
+    apiFetch("/my-messages");
   }, []);
 
   return <h1>Messages</h1>;
