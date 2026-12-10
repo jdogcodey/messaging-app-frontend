@@ -7,39 +7,106 @@ export default function SignUpPage({ onSignUpSuccess }) {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState('')
-    const [error, setError] = useState("");
+    const [errors, setErrors] = useState({});
+    const [formError, setFormError] = useState('')
+
+    const getFieldError = (field, values = {
+        firstName,
+        lastName,
+        username,
+        email,
+        password,
+        confirmPassword,
+    }) => {
+        if (field === 'firstName') {
+            if (!values.firstName.trim()) return 'Enter a first name';
+        }
+        if (field === 'lastName') {
+            if (!values.lastName.trim()) return 'Enter a last name';
+        }
+        if (field === 'username') {
+            if (!values.username.trim()) return 'Enter a username';
+        }
+        if (field === 'email') {
+            if (!values.email.trim()) return 'Enter an email address'
+        }
+        if (field === 'password') {
+            if (!values.password.trim()) return 'Enter a password'
+        }
+        if (field === 'confirmPassword') {
+            if (!values.confirmPassword.trim()) return 'Confirm your password'
+        }
+    }
+
+    const validateAll = () => {
+        const fields = [
+            'firstName',
+            'lastName',
+            'username',
+            'email',
+            'password',
+            'confirmPassword'
+        ]
+        const errorsList = {};
+        for (const field of fields) {
+            const message = getFieldError(field);
+            if (message) {
+                errorsList[field] = message;
+            }
+        }
+        return errorsList;
+    }
+
+    const handleBlur = (field) => {
+        const message = getFieldError(field);
+        setErrors((prev) => ({ ...prev, [field]: message }));
+    };
+
 
     async function handleSubmit(event) {
         event.preventDefault();
-        setError("");
 
-        // Request the signup page - placeholder fetch call for now
-        const response = await fetch("/signup", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ firstName, lastName, email, username, password, confirmPassword, }),
-        });
+        const errorsList = validateAll();
+        setErrors(errorsList);
+        setFormError("");
 
-        const payload = await response.json();
-
-        // Error handler
-        if (!response.ok) {
-            setError(payload.message || "Signup failed");
+        // Stop if client-side validation found any errors
+        if (Object.keys(errorsList).length > 0) {
             return;
         }
 
-        // Collecting the token and user from the payload
-        const { token, user } = payload.data;
-        // Setting the token into localStorage
-        localStorage.setItem("token", token);
-        // Running our successful login function
-        onSignUpSuccess?.({ token, user });
+        try {
+            const response = await fetch("/signup", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    firstName,
+                    lastName,
+                    email,
+                    username,
+                    password,
+                }),
+            });
+
+            const payload = await response.json();
+
+            if (!response.ok) {
+                setFormError(payload.message || "Signup failed");
+                return;
+            }
+
+            const { token, user } = payload.data;
+            localStorage.setItem("token", token);
+            onSignUpSuccess?.({ token, user });
+        } catch {
+            setFormError("Network error. Please try again.");
+        }
     }
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} noValidate>
             <div>
                 <label htmlFor="firstName">First Name</label>
                 <input
@@ -47,8 +114,16 @@ export default function SignUpPage({ onSignUpSuccess }) {
                     name="firstName"
                     type="text"
                     value={firstName}
-                    onChange={(event) => setFirstName(event.target.value)}
+                    onChange={(e) => setFirstName(e.target.value)}
+                    onBlur={() => handleBlur("firstName")}
+                    aria-invalid={Boolean(errors.firstName)}
+                    aria-describedby={errors.firstName ? "firstName-error" : undefined}
                 />
+                {errors.firstName && (
+                    <p id="firstName-error" role="alert">
+                        {errors.firstName}
+                    </p>
+                )}
             </div>
 
             <div>
@@ -56,10 +131,37 @@ export default function SignUpPage({ onSignUpSuccess }) {
                 <input
                     id="lastName"
                     name="lastName"
-                    type="lastName"
+                    type="text"
                     value={lastName}
-                    onChange={(event) => setLastName(event.target.value)}
+                    onChange={(e) => setLastName(e.target.value)}
+                    onBlur={() => handleBlur("lastName")}
+                    aria-invalid={Boolean(errors.lastName)}
+                    aria-describedby={errors.lastName ? "lastName-error" : undefined}
                 />
+                {errors.lastName && (
+                    <p id="lastName-error" role="alert">
+                        {errors.lastName}
+                    </p>
+                )}
+            </div>
+
+            <div>
+                <label htmlFor="username">Username</label>
+                <input
+                    id="username"
+                    name="username"
+                    type="text"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    onBlur={() => handleBlur("username")}
+                    aria-invalid={Boolean(errors.username)}
+                    aria-describedby={errors.username ? "username-error" : undefined}
+                />
+                {errors.username && (
+                    <p id="username-error" role="alert">
+                        {errors.username}
+                    </p>
+                )}
             </div>
 
             <div>
@@ -69,19 +171,16 @@ export default function SignUpPage({ onSignUpSuccess }) {
                     name="email"
                     type="email"
                     value={email}
-                    onChange={(event) => setEmail(event.target.value)}
+                    onChange={(e) => setEmail(e.target.value)}
+                    onBlur={() => handleBlur("email")}
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? "email-error" : undefined}
                 />
-            </div>
-
-            <div>
-                <label htmlFor="username">Username</label>
-                <input
-                    id="username"
-                    name="username"
-                    type="username"
-                    value={username}
-                    onChange={(event) => setUsername(event.target.value)}
-                />
+                {errors.email && (
+                    <p id="email-error" role="alert">
+                        {errors.email}
+                    </p>
+                )}
             </div>
 
             <div>
@@ -91,8 +190,21 @@ export default function SignUpPage({ onSignUpSuccess }) {
                     name="password"
                     type="password"
                     value={password}
-                    onChange={(event) => setPassword(event.target.value)}
+                    onChange={(e) => setPassword(e.target.value)}
+                    onBlur={() => {
+                        handleBlur("password");
+                        if (confirmPassword) {
+                            handleBlur("confirmPassword");
+                        }
+                    }}
+                    aria-invalid={Boolean(errors.password)}
+                    aria-describedby={errors.password ? "password-error" : undefined}
                 />
+                {errors.password && (
+                    <p id="password-error" role="alert">
+                        {errors.password}
+                    </p>
+                )}
             </div>
 
             <div>
@@ -100,13 +212,21 @@ export default function SignUpPage({ onSignUpSuccess }) {
                 <input
                     id="confirmPassword"
                     name="confirmPassword"
-                    type="confirmPassword"
+                    type="password"
                     value={confirmPassword}
-                    onChange={(event) => setConfirmPassword(event.target.value)}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    onBlur={() => handleBlur("confirmPassword")}
+                    aria-invalid={Boolean(errors.confirmPassword)}
+                    aria-describedby={
+                        errors.confirmPassword ? "confirmPassword-error" : undefined
+                    }
                 />
+                {errors.confirmPassword && (
+                    <p id="confirmPassword-error" role="alert">
+                        {errors.confirmPassword}
+                    </p>
+                )}
             </div>
-
-            {error && <p role="alert">{error}</p>}
 
             <button type="submit">Sign Up</button>
         </form>
