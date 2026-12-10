@@ -92,6 +92,8 @@ export default function SignUpPage({ onSignUpSuccess }) {
 
             const payload = await response.json();
 
+            console.log(payload)
+
             if (!response.ok) {
                 setFormError(payload.message || "Signup failed");
                 return;
