@@ -40,7 +40,7 @@ describe("ProtectedRoute", () => {
     render (<RouterProvider router={router} />)
 
     // We want to be redirected to login - so testing for that
-    expect(await screen.getByRole('button', {name: /log in/i})).toBeInTheDocument();
+    expect(await screen.findByRole('button', {name: /log in/i})).toBeInTheDocument();
     // Test that we cleared the 'stale' token from memory
     expect(localStorage.getItem('token')).toBeNull()
     // Ensuring that we havent received some of the messages page - test may need to be altered if we dont include this as a heading on the page or if login page has this in a heading somewhere
