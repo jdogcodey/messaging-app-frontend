@@ -81,25 +81,45 @@ describe("SignUpPage", () => {
 
         expect(onSignUpSuccess).not.toHaveBeenCalled();
     })
-    // it(`Shows clear error when email or username already exists`, () => {
-    //     const user = userEvent.setup()
-    //     const onSignUpSuccess = vi.fn();
+    it(`Shows clear error when email or username already exists`, async() => {
+        const user = userEvent.setup()
+        const onSignUpSuccess = vi.fn();
 
-    //     // Mock an unsuccessful response when we fetch the backend
-    //     vi.stubGlobal(
-    //         "fetch",
-    //         vi.fn().mockResolvedValue({
-    //             ok: true,
-    //             status: 201,
-    //             json: async () => ({
-    //                 success: false,
-    //                 message: 'Already have an account? Go to login'
-    //             }),
-    //         })
-    //     );
+        const mockUser = {
+            username: "johnsmith",
+            email: "john@example.com",
+            first_name: "John",
+            last_name: "Smith",
+            id: '123',
+            avatar: null,
+            statusMessage: null,
+            theme: null,
+        };
 
-    //     render(<SignUpPage onSubmit={onSignUpSuccess} />)
+        // Mock an unsuccessful response when we fetch the backend
+        vi.stubGlobal(
+            "fetch",
+            vi.fn().mockResolvedValue({
+                ok: true,
+                status: 201,
+                json: async () => ({
+                    success: false,
+                    message: 'Already have an account? Go to login'
+                }),
+            })
+        );
 
-    //     await user.click(screen.getByRole)
-    // })
+        render(<SignUpPage onSubmit={onSignUpSuccess} />)
+
+        await user.type(screen.getByLabelText(/First Name/i), mockUser.first_name)
+        await user.type(screen.getByLabelText(/last name/i), mockUser.last_name)
+        await user.type(screen.getByLabelText(/username/i), mockUser.username);
+        await user.type(screen.getByLabelText(/^password/i), "StrongPass123!");
+        await user.type(screen.getByLabelText(/confirm password/i), "StrongPass123!");
+        await user.type(screen.getByLabelText(/email/i), mockUser.email)
+        await user.click(screen.getByRole("button", { name: /sign up/i }));
+
+        expect(screen.getByText(/Already have an account\? Go to login/i).toBeInTheDocument())
+        expect(onSignUpSuccess).not.toHaveBeenCalled()
+    })
 })
