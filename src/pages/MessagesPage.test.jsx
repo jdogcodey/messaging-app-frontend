@@ -116,5 +116,22 @@ describe("MessagesPage", () => {
           expect(itemCard.getByText(convo.content)).toBeInTheDocument()
         })
     })
+    it('Renders empty state when user has no messages yet', async () => {
+      localStorage.setItem('token', 'testToken');
+      const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+            ok: true,
+            status: 200,
+            json: async () => ({
+                success: true,
+                message: 'Message request successful',
+                data: {
+                    conversations: [],
+                }
+            }),
+        })
+      render(<MessagesPage />)
+      expect(fetchSpy).toHaveBeenCalledOnce();
+      expect(screen.queryByRole('list')).not.toBeInTheDocument();
+    })
 
 })
