@@ -56,8 +56,9 @@ Written test-first around user interactions, rendered UI states, and API integra
   - [ ] Handles unauthenticated (401) or missing user (404) errors cleanly
 - Inbox (`GET /my-messages`):
   - [x] Renders list of conversations with latest message preview in order
-  - [ ] Renders empty state when user has no messages yet
-  - [ ] Handles error states gracefully
+  - [x] Renders empty state when user has no messages yet
+  - [x] Handles error states gracefully
+  - [x] Handles network error
 - Conversation thread (`GET /convo/:userId`):
   - [ ] Renders messages between current user and selected user in chronological order
   - [ ] Handles invalid/non-existent user (404)
