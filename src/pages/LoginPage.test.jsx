@@ -7,6 +7,7 @@ import LoginPage from "./LoginPage";
 describe("LoginPage", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
+    vi.unstubAllEnvs();
     localStorage.clear();
   });
 

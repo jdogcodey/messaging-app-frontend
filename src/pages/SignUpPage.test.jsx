@@ -6,6 +6,7 @@ import SignUpPage from './SignUpPage';
 describe("SignUpPage", () => {
     beforeEach(() => {
         vi.restoreAllMocks();
+        vi.unstubAllEnvs();
         localStorage.clear();
     });
 

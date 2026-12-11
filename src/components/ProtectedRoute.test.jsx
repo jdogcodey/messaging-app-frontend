@@ -6,6 +6,7 @@ import { render, screen } from "@testing-library/react";
 describe("ProtectedRoute", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
+    vi.unstubAllEnvs();
     localStorage.clear();
   });
 
