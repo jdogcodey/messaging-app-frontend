@@ -137,7 +137,7 @@ describe("MessagesPage", () => {
     it('Handles error states gracefully', async () => {
       localStorage.setItem('token', 'testToken');
       const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue({
-            ok: true,
+            ok: false,
             status: 500,
             json: async () => ({
                 success: false,
