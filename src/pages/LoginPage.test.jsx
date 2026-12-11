@@ -20,6 +20,7 @@ describe("LoginPage", () => {
       email: "john@example.com",
       first_name: "John",
       last_name: "Smith",
+      password: 'StrongPass123!'
     };
 
     // Mock a successful response when we fetch the backend
@@ -39,9 +40,9 @@ describe("LoginPage", () => {
     render(<LoginPage onLoginSuccess={onLoginSuccess} />);
 
     // Get the user to type in the username into the username field on the screen
-    await user.type(screen.getByLabelText(/username/i), "johnsmith");
+    await user.type(screen.getByLabelText(/username/i), mockUser.username);
     // Put in a password that could be the password
-    await user.type(screen.getByLabelText(/password/i), "StrongPass123!");
+    await user.type(screen.getByLabelText(/password/i), mockUser.password);
     // Click log in 
     await user.click(screen.getByRole("button", { name: /log in/i }));
 
@@ -52,6 +53,12 @@ describe("LoginPage", () => {
 
     // Expect that clicking the login button called fetch just once
     expect(fetchSpy).toHaveBeenCalledTimes(1);
+    // And that it sent the right information
+    const ourCall = fetchSpy.mock.calls[0][1];
+    expect(ourCall.method).toBe('POST')
+    const ourCallBody = JSON.parse(ourCall.body)
+    expect(ourCallBody.username).toEqual(mockUser.username)
+    expect(ourCallBody.password).toEqual(mockUser.password)
     // Expect it to have called the onLoginSuccess function which we will program later
     expect(onLoginSuccess).toHaveBeenCalledWith({
       token: "test-jwt-token",
