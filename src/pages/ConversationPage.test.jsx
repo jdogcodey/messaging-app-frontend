@@ -135,4 +135,13 @@ describe("ConversationPage", () => {
     expect(await screen.findByText(/Oops... Something went wrong on our end/i))
     expect(screen.queryByText(/No messages in this convo/i)).not.toBeInTheDocument();
   })
+  it('Handles network error', async() => {
+    localStorage.setItem('token', 'testToken');
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockRejectedValueOnce(new Error('Network down'));
+    render(<ConversationPage />)
+    expect(fetchSpy).toHaveBeenCalledOnce();
+    expect(await screen.findByText(/Oops... Something went wrong on our end/i)).toBeInTheDocument();
+    expect(screen.queryByRole('list')).not.toBeInTheDocument();
+    expect(screen.queryByText(/No messages in this convo/i)).not.toBeInTheDocument()
+  })
 })
