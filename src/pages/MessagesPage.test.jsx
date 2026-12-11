@@ -146,8 +146,8 @@ describe("MessagesPage", () => {
         })
       render(<MessagesPage />)
       expect(fetchSpy).toHaveBeenCalledOnce();
+      expect(await screen.findByText(/Oops... Something went wrong on our end/i)).toBeInTheDocument();
       expect(screen.queryByRole('list')).not.toBeInTheDocument();
       expect(screen.queryByText(/You have no messages/i)).not.toBeInTheDocument()
-      expect(screen.getByText(/Oops... Something went wrong on our end/i)).toBeInTheDocument();
     })
 })
