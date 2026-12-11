@@ -134,7 +134,7 @@ describe("MessagesPage", () => {
       expect(screen.queryByRole('list')).not.toBeInTheDocument();
       expect(screen.getByText(/You have no messages/i)).toBeInTheDocument()
     })
-    it('Handles error states gracefully', async () => {
+    it('Handles 500 error gracefully', async () => {
       localStorage.setItem('token', 'testToken');
       const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue({
             ok: false,
@@ -144,6 +144,15 @@ describe("MessagesPage", () => {
                 message: 'Server says no'
             }),
         })
+      render(<MessagesPage />)
+      expect(fetchSpy).toHaveBeenCalledOnce();
+      expect(await screen.findByText(/Oops... Something went wrong on our end/i)).toBeInTheDocument();
+      expect(screen.queryByRole('list')).not.toBeInTheDocument();
+      expect(screen.queryByText(/You have no messages/i)).not.toBeInTheDocument()
+    })
+    it('Handles network error', async () => {
+      localStorage.setItem('token', 'testToken');
+      const fetchSpy = vi.spyOn(globalThis, 'fetch').mockRejectedValueOnce(new Error('Network down'));
       render(<MessagesPage />)
       expect(fetchSpy).toHaveBeenCalledOnce();
       expect(await screen.findByText(/Oops... Something went wrong on our end/i)).toBeInTheDocument();

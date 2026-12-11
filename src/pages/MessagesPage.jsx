@@ -3,18 +3,32 @@ import { apiFetch } from "../api/apiFetch";
 
 export default function MessagesPage() {
     const [messageList, setMessageList] = useState([])
+    const [error, setError] = useState(null)
   useEffect(() => {
     async function load() {
+      try {
       const response = await apiFetch("/my-messages");
-      if (!response.ok) return;
+      if (response.status === 401) return; 
+
+      if (!response.ok) {
+        setError('Oops... Something went wrong on our end')
+        return
+      }
 
       const json = await response.json();
       setMessageList(json.data?.conversations ?? []);
+    } catch {
+      setError('Oops... Something went wrong on our end')
+    }
     }
 
     load()
   }, []);
 
+  if (error) {
+    console.log(error)
+    return <p>{error}</p>
+  }
 
 
   return (
