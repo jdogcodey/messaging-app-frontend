@@ -1,9 +1,22 @@
 import { useState } from "react"
 
-export function ComposeMessage() {
+export function ComposeMessage({ onSubmitHandler }) {
     const [message, setMessage] = useState('')
+    const [error, setError] = useState()
+
+    async function handleSubmit(event) {
+    event.preventDefault();
+    setError("");
+    
+    try {
+    onSubmitHandler?.({ message });
+    } catch (err) {
+        setError(err)
+    }
+  }
+
     return (
-        <form>
+        <form onSubmit={handleSubmit}>
             <div>
                 <label htmlFor="newMessage">New Message:</label>
         <input
@@ -14,6 +27,8 @@ export function ComposeMessage() {
           onChange={(event) => setMessage(event.target.value)}
         />
             </div>
+            {error && <p>{error}</p>}
+            <button type='submit'>Send Message</button>
         </form>
     )
 }
