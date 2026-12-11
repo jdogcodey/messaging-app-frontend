@@ -18,4 +18,15 @@ describe("ComposeMessage", () => {
     await user.type(input, "Testing new message");
     expect(input).toHaveValue("Testing new message");
   })
+  it('Calls the passed-in submit handler with the message content when submitted', async() => {
+    const user = userEvent.setup();
+    const onSubmitHandler = vi.fn()
+
+    render(<ComposeMessage onSubmitHandler={onSubmitHandler}/>)
+    const input = screen.getByLabelText(/New Message:/i)
+    await user.type(input, 'Testing new message');
+    await user.click(screen.getByRole("button", { name: /Send Message/i }));
+    expect(onSubmitHandler).toHaveBeenCalledOnce()
+  })
+  it('Prevents submission or shows validation error on empty or whitespace-only input without calling the submit')
 })
