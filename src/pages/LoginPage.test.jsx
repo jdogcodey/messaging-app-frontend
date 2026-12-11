@@ -23,9 +23,7 @@ describe("LoginPage", () => {
     };
 
     // Mock a successful response when we fetch the backend
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue({
         ok: true,
         status: 200,
         json: async () => ({
@@ -37,7 +35,6 @@ describe("LoginPage", () => {
           },
         }),
       })
-    );
 
     render(<LoginPage onLoginSuccess={onLoginSuccess} />);
 
@@ -54,7 +51,7 @@ describe("LoginPage", () => {
     });
 
     // Expect that clicking the login button called fetch just once
-    expect(globalThis.fetch).toHaveBeenCalledTimes(1);
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
     // Expect it to have called the onLoginSuccess function which we will program later
     expect(onLoginSuccess).toHaveBeenCalledWith({
       token: "test-jwt-token",
