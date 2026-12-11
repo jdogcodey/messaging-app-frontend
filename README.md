@@ -55,7 +55,7 @@ Written test-first around user interactions, rendered UI states, and API integra
   - [ ] Prevents or shows error on empty/whitespace-only message or invalid recipient
   - [ ] Handles unauthenticated (401) or missing user (404) errors cleanly
 - Inbox (`GET /my-messages`):
-  - [ ] Renders list of conversations with latest message preview in order
+  - [x] Renders list of conversations with latest message preview in order
   - [ ] Renders empty state when user has no messages yet
   - [ ] Handles error states gracefully
 - Conversation thread (`GET /convo/:userId`):

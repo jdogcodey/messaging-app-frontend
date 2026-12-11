@@ -18,14 +18,18 @@ export default function MessagesPage() {
 
 
   return (
-    <ul>
-        {messageList.map((convo) => (
+    <>{messageList.length > 0 ? 
+        <ul>
+          {messageList.map((convo) => (
             <li key={convo.messageId}>
                 <p>{`User ${convo.otherUserId}`}</p>
                 <p>{convo.content}</p>
                 <p>{new Date(convo.createdAt).toLocaleString()}</p>
             </li>
         ))}
-    </ul>
+      </ul>
+    : <p>You have no messages</p>
+    }
+    </>
   )
 }
