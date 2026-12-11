@@ -9,7 +9,6 @@ export function ComposeMessage({ onSubmitHandler }) {
     setError("");
     try {
     const noMessage = !message || message.trim().length === 0;
-    console.log(noMessage)
     if (noMessage) {
         setError("Can't send empty message") 
         return

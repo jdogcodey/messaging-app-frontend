@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { apiFetch } from "../api/apiFetch";
 import { useParams } from "react-router-dom";
+import { ComposeMessage } from "../components/ComposeMessage";
 
 export default function ConversationPage() {
     const [messageList, setMessageList] = useState([])
@@ -47,6 +48,7 @@ export default function ConversationPage() {
           </ul>
         : <p>No messages in this convo</p>
         }
+        <ComposeMessage />
         </>
       )
 }
