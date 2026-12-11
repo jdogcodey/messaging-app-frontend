@@ -60,8 +60,10 @@ Written test-first around user interactions, rendered UI states, and API integra
   - [x] Handles error states gracefully
   - [x] Handles network error
 - Conversation thread (`GET /convo/:userId`):
-  - [ ] Renders messages between current user and selected user in chronological order
-  - [ ] Handles invalid/non-existent user (404)
+  - [x] Renders messages between current user and selected user in chronological order
+  - [x] Handles invalid/non-existent user (404)
+  - [ ] Handles 500 server error
+  - [ ] Handles network error
 
 ### Friends & Search
 

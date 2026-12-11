@@ -119,4 +119,20 @@ describe("ConversationPage", () => {
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
     expect(screen.getByText(/No messages in this convo/i)).toBeInTheDocument();
   })
+  it('Handles 500 server error', async () => {
+    localStorage.setItem('token', 'testToken')
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+        ok: false,
+        status: 500,
+        json: async() => ({
+            success: false,
+            message: 'Server says no'
+        })
+    })
+    render(<ConversationPage />)
+    expect(fetchSpy).toHaveBeenCalledOnce();
+    expect(screen.queryByRole('list')).not.toBeInTheDocument();
+    expect(await screen.findByText(/Oops... Something went wrong on our end/i))
+    expect(screen.queryByText(/No messages in this convo/i)).not.toBeInTheDocument();
+  })
 })

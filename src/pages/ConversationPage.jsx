@@ -30,7 +30,6 @@ export default function ConversationPage() {
       }, [params.userId]);
     
       if (error) {
-        console.log(error)
         return <p>{error}</p>
       }
     
