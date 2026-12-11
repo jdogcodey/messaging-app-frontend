@@ -50,20 +50,23 @@ Written test-first around user interactions, rendered UI states, and API integra
 
 ### Messages
 
-- Sending messages (`POST /message`):
-  - [ ] Sends message with recipient ID and content, then updates/displays the sent message
-  - [ ] Prevents or shows error on empty/whitespace-only message or invalid recipient
-  - [ ] Handles unauthenticated (401) or missing user (404) errors cleanly
-- Inbox (`GET /my-messages`):
+- Compose message (ComposeMessage component):
+  - [ ] Updates input value/state as the user types
+  - [ ] Calls the passed-in submit handler with the message content when submitted
+  - [ ] Prevents submission or shows validation error on empty or whitespace-only input without calling the submit handler
+- Conversation thread & sending (GET /convo/:userId & POST /message):
+  - [x] Renders messages between current user and selected user in chronological order
+  - [x] Handles invalid/non-existent user (404)
+  - [x] Handles 500 server error
+  - [x] Handles network error
+  - [ ] Sends POST /message with recipient ID and content, then updates/displays the sent message
+  - [ ] Handles invalid recipient / validation error (400), unauthenticated (401), missing user (404), or server/network errors cleanly when sending
+
+- Inbox (GET /my-messages):
   - [x] Renders list of conversations with latest message preview in order
   - [x] Renders empty state when user has no messages yet
   - [x] Handles error states gracefully
   - [x] Handles network error
-- Conversation thread (`GET /convo/:userId`):
-  - [x] Renders messages between current user and selected user in chronological order
-  - [x] Handles invalid/non-existent user (404)
-  - [ ] Handles 500 server error
-  - [ ] Handles network error
 
 ### Friends & Search
 
