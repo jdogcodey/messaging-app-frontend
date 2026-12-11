@@ -132,6 +132,7 @@ describe("MessagesPage", () => {
       render(<MessagesPage />)
       expect(fetchSpy).toHaveBeenCalledOnce();
       expect(screen.queryByRole('list')).not.toBeInTheDocument();
+      expect(screen.getByText(/You have no messages/i)).toBeInTheDocument()
     })
 
 })
