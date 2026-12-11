@@ -12,7 +12,7 @@ export const routerElements = createRoutesFromElements(
       <Route path='signup' element={<SignUpPage />} />
       <Route element={<ProtectedRoute />} >
         <Route path='messages' element={<MessagesPage />} />
-        <Route path='convo/:userId' element={ConversationPage} />
+        <Route path='convo/:userId' element={<ConversationPage />} />
       </Route>
   </Route>
 )
