@@ -134,5 +134,20 @@ describe("MessagesPage", () => {
       expect(screen.queryByRole('list')).not.toBeInTheDocument();
       expect(screen.getByText(/You have no messages/i)).toBeInTheDocument()
     })
-
+    it('Handles error states gracefully', async () => {
+      localStorage.setItem('token', 'testToken');
+      const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+            ok: true,
+            status: 500,
+            json: async () => ({
+                success: false,
+                message: 'Server says no'
+            }),
+        })
+      render(<MessagesPage />)
+      expect(fetchSpy).toHaveBeenCalledOnce();
+      expect(screen.queryByRole('list')).not.toBeInTheDocument();
+      expect(screen.queryByText(/You have no messages/i)).not.toBeInTheDocument()
+      expect(screen.getByText(/Oops... Something went wrong on our end/i)).toBeInTheDocument();
+    })
 })
