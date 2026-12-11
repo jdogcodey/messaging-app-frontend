@@ -1,14 +1,17 @@
 import { useState } from "react"
 
 export function ComposeMessage({ onSubmitHandler }) {
-    const [message, setMessage] = useState('')
+    const [message, setMessage] = useState(null)
     const [error, setError] = useState()
 
     async function handleSubmit(event) {
     event.preventDefault();
     setError("");
-    
     try {
+    if (!message) {
+        setError("Can't send empty message") 
+        return
+    }
     onSubmitHandler?.({ message });
     } catch (err) {
         setError(err)

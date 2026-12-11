@@ -51,8 +51,8 @@ Written test-first around user interactions, rendered UI states, and API integra
 ### Messages
 
 - Compose message (ComposeMessage component):
-  - [ ] Updates input value/state as the user types
-  - [ ] Calls the passed-in submit handler with the message content when submitted
+  - [x] Updates input value/state as the user types
+  - [x] Calls the passed-in submit handler with the message content when submitted
   - [ ] Prevents submission or shows validation error on empty or whitespace-only input without calling the submit handler
 - Conversation thread & sending (GET /convo/:userId & POST /message):
   - [x] Renders messages between current user and selected user in chronological order

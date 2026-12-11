@@ -29,12 +29,24 @@ describe("ComposeMessage", () => {
     await user.click(screen.getByRole("button", { name: /Send Message/i }));
     expect(onSubmitHandler).toHaveBeenCalledWith({ message: ourMessage })
   })
-  it('Prevents submission or shows validation error on empty or whitespace-only input without calling the submit', async() => {
+  it('Prevents submission or shows validation error on empty input without calling the submit', async() => {
     const user = userEvent.setup();
     const onSubmitHandler = vi.fn();
 
     render(<ComposeMessage onSubmitHandler={onSubmitHandler}/>)
     await user.click(screen.getByRole('button', { name: /Send Message/i}));
+    expect(onSubmitHandler).not.toHaveBeenCalled();
+    expect(screen.queryByText(/Can't send empty message/i)).toBeInTheDocument()
+  })
+  it('Prevents submission or shows validation error on whitespace-only input without calling the submit', async() => {
+    const user = userEvent.setup();
+    const onSubmitHandler = vi.fn();
+    const ourMessage = '   ';
+
+    render(<ComposeMessage onSubmitHandler={onSubmitHandler}/>)
+    const input = screen.getByLabelText(/New Message:/i)
+    await user.type(input, ourMessage);
+    await user.click(screen.getByRole("button", { name: /Send Message/i }));
     expect(onSubmitHandler).not.toHaveBeenCalled();
     expect(screen.queryByText(/Can't send empty message/i)).toBeInTheDocument()
   })
