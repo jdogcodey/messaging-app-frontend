@@ -104,5 +104,19 @@ describe("ConversationPage", () => {
           expect(messageCard.getByText(message.content)).toBeInTheDocument()
         })
   })
-//   it('Handles invalid/non-existent user (404)')
+  it('Handles invalid/non-existent user (404)', async () => {
+    localStorage.setItem('token', 'testToken');
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+        ok: false,
+        status: 404,
+        json: async() => ({
+            success: false,
+            message: 'Conversation request unsuccessful'
+        })
+    })
+    render(<ConversationPage />)
+    expect(fetchSpy).toHaveBeenCalledOnce();
+    expect(screen.queryByRole('list')).not.toBeInTheDocument();
+    expect(screen.getByText(/No messages in this convo/i)).toBeInTheDocument();
+  })
 })

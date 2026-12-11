@@ -46,7 +46,7 @@ export default function ConversationPage() {
                 </li>
             ))}
           </ul>
-        : <p>You have no messages with this person</p>
+        : <p>No messages in this convo</p>
         }
         </>
       )
