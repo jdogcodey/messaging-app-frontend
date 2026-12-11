@@ -53,7 +53,8 @@ Written test-first around user interactions, rendered UI states, and API integra
 - Compose message (ComposeMessage component):
   - [x] Updates input value/state as the user types
   - [x] Calls the passed-in submit handler with the message content when submitted
-  - [ ] Prevents submission or shows validation error on empty or whitespace-only input without calling the submit handler
+  - [x] Prevents submission or shows validation error on empty input without calling the submit handler
+  - [x] Prevents submission or shows validation error on whitespace-only input without calling the submit
 - Conversation thread & sending (GET /convo/:userId & POST /message):
   - [x] Renders messages between current user and selected user in chronological order
   - [x] Handles invalid/non-existent user (404)
