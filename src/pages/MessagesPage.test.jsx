@@ -1,6 +1,6 @@
 import { describe, vi, beforeEach, it, expect } from "vitest";
 import MessagesPage from "./MessagesPage";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 
 describe("MessagesPage", () => {
     beforeEach(() => {
@@ -106,7 +106,15 @@ describe("MessagesPage", () => {
 
         render(<MessagesPage />)
         expect(fetchSpy).toHaveBeenCalledOnce()
-        // TODO: Test if fetch was called once, if we have got the conversation set out in the order provided
+        expect(await screen.findByRole('list')).toBeInTheDocument();
+        const displayList = screen.getAllByRole('listitem');
+        expect(displayList).toHaveLength(conversationList.length);
+        // Referencing the conversations this way so we know they appear in the order that they are coming from the backend
+        conversationList.forEach((convo, index) => {
+          const itemCard = within(displayList[index]);
+          expect(itemCard.getByText(`User ${convo.otherUserId}`)).toBeInTheDocument()
+          expect(itemCard.getByText(convo.content)).toBeInTheDocument()
+        })
     })
 
 })
